@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 215 78% 24%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 174 58% 39%;
+    --secondary-foreground: 210 40% 98%;
+
+    --accent: 27 90% 65%;
+    --accent-foreground: 215 78% 24%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 47% 11%;
+
+    --radius: 0.5rem;
+
+    /* Azure/Royal Blue Glassmorphism Variables */
+    --glass-bg: rgba(240, 248, 255, 0.25);
+    --glass-border: rgba(135, 206, 250, 0.18);
+    --azure-gradient: linear-gradient(135deg, rgba(135, 206, 250, 0.8) 0%, rgba(65, 105, 225, 0.6) 100%);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 174 58% 39%;
+    --secondary-foreground: 222 47% 11%;
+
+    --accent: 27 90% 65%;
+    --accent-foreground: 222 47% 11%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 213 27% 84%;
+
+    /* Dark theme glassmorphism */
+    --glass-bg: rgba(15, 23, 42, 0.4);
+    --glass-border: rgba(100, 149, 237, 0.2);
+    --azure-gradient: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(59, 130, 246, 0.6) 100%);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full transition-colors;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02];
+  }
+  
+  .glass-panel {
+    @apply glass rounded-xl p-4 transition-all duration-200;
+  }
+
+  .azure-gradient-bg {
+    background: var(--azure-gradient);
+  }
+
+  .dashboard-bg {
+    background: linear-gradient(135deg, 
+      rgba(240, 248, 255, 1) 0%, 
+      rgba(230, 245, 255, 0.9) 25%, 
+      rgba(220, 240, 255, 0.8) 50%, 
+      rgba(210, 235, 255, 0.9) 75%, 
+      rgba(200, 230, 255, 1) 100%);
+  }
+
+  .dark .dashboard-bg {
+    background: linear-gradient(135deg, 
+      rgba(15, 23, 42, 1) 0%, 
+      rgba(30, 41, 59, 0.95) 25%, 
+      rgba(51, 65, 85, 0.9) 50%, 
+      rgba(71, 85, 105, 0.95) 75%, 
+      rgba(100, 116, 139, 1) 100%);
+  }
+  
+  .section-container {
+    @apply container max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24;
+  }
+  
+  .highlight-text {
+    @apply text-gratia-teal font-medium;
+  }
+  
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .btn-primary {
+    @apply btn bg-gratia-navy text-white hover:bg-gratia-navy/90 dark:bg-white dark:text-gratia-navy dark:hover:bg-white/90 h-11 px-5 py-2;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gratia-teal text-white hover:bg-gratia-teal/90 h-11 px-5 py-2;
+  }
+  
+  .btn-accent {
+    @apply btn bg-gratia-amber text-gratia-navy hover:bg-gratia-amber/90 h-11 px-5 py-2;
+  }
+  
+  .btn-outline {
+    @apply btn border border-gratia-navy text-gratia-navy hover:bg-gratia-navy/5 dark:border-white dark:text-white dark:hover:bg-white/5 h-11 px-5 py-2;
+  }
+
+  .glass-button {
+    @apply glass hover:bg-white/30 dark:hover:bg-white/10 transition-all duration-200 cursor-pointer;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+/* Utility animations */
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animate-duration-500 {
+  animation-duration: 500ms;
+}
+
+.animate-duration-700 {
+  animation-duration: 700ms;
+}
+
+.animate-duration-1000 {
+  animation-duration: 1000ms;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(135, 206, 250, 0.5); }
+  to { box-shadow: 0 0 30px rgba(65, 105, 225, 0.8); }
+}

@@ -1,0 +1,132 @@
+
+.custom-node {
+  min-width: 240px;
+  min-height: 40px;
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.custom-node:active {
+  cursor: grabbing;
+}
+
+.tool-node {
+  min-width: 120px;
+  min-height: 80px;
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.tool-node:active {
+  cursor: grabbing;
+}
+
+.llm-node {
+  min-width: 280px;
+  min-height: 120px;
+  transition: all 0.2s ease;
+  cursor: grab;
+}
+
+.llm-node:active {
+  cursor: grabbing;
+}
+
+.react-flow__node-customNode {
+  font-size: 14px;
+  padding: 0;
+  border-radius: 8px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.react-flow__node-toolNode {
+  font-size: 12px;
+  padding: 0;
+  border-radius: 8px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.react-flow__node-llmNode {
+  font-size: 12px;
+  padding: 0;
+  border-radius: 8px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: white;
+  border: 2px solid;
+}
+
+.react-flow__edge-path {
+  stroke: #0891b2;
+  stroke-width: 2;
+}
+
+.react-flow__edge.animated path {
+  stroke-dasharray: 5,5;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 10;
+  }
+}
+
+.react-flow__minimap {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__panel {
+  z-index: 10;
+}
+
+/* Ensure text visibility */
+.react-flow__node * {
+  color: inherit;
+}
+
+.react-flow__node input {
+  color: #1e293b !important;
+}
+
+.react-flow__node .text-slate-800 {
+  color: #1e293b !important;
+}
+
+.react-flow__node .text-slate-600 {
+  color: #475569 !important;
+}
+
+.react-flow__node .text-slate-700 {
+  color: #334155 !important;
+}
+
+.react-flow__node .text-purple-800 {
+  color: #6b21a8 !important;
+}
+
+.react-flow__node .text-purple-600 {
+  color: #9333ea !important;
+}
+
+.react-flow__node .text-gray-700 {
+  color: #374151 !important;
+}
